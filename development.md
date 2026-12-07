@@ -16,12 +16,18 @@ python linecounter.py
 Im Projektordner ausführen:
 
 ```powershell
-python -m PyInstaller --noconfirm --onefile --windowed --name LineCounter linecounter.py
+python -m PyInstaller --noconfirm --onefile --windowed --icon icon.ico --add-data "icon.ico;." --name LineCounter linecounter.py
 ```
 
 Das Ergebnis liegt in `dist\LineCounter.exe`. Diese Datei läuft ohne installiertes Python und kann direkt weitergegeben werden.
 
+`--icon` setzt das Symbol der .exe im Explorer, `--add-data` packt es für das Fenster-Icon mit ein.
+
 Die Ordner `build\` und die Datei `LineCounter.spec` sind Zwischenergebnisse und können gelöscht werden.
+
+## Icon ändern
+
+`make_icon.py` zeichnet `icon.ico` (benötigt `python -m pip install pillow`). Nach Anpassungen `python make_icon.py` ausführen und die .exe neu bauen.
 
 ## Hinweise
 
